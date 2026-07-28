@@ -10,9 +10,10 @@ class UserInfo:
     __user_following__ = 0
     __user_followers__ = 0
     __user_favorites__ = 0
+    __user_profile_image_url__ = None
 
     def __init__(self, user_handle, user_name, user_bio, user_location, user_location_id,
-                 user_url, user_tweets, user_following, user_followers, user_favorites):
+                 user_url, user_tweets, user_following, user_followers, user_favorites, user_profile_image_url=None):
         self.__user_handle__ = user_handle
         self.__user_name__ = user_name
         self.__user_bio__ = user_bio
@@ -23,6 +24,7 @@ class UserInfo:
         self.__user_following__ = user_following
         self.__user_followers__ = user_followers
         self.__user_favorites__ = user_favorites
+        self.__user_profile_image_url__ = user_profile_image_url
 
     def get_user_handle(self):
         return self.__user_handle__
@@ -39,6 +41,7 @@ class UserInfo:
             "location_id": self.__user_location_id__,
             "url": self.__user_url__,
             "tweets": self.__user_tweets__,
+            "profile_image_url": self.__user_profile_image_url__,
             "following": self.__user_following__,
             "followers": self.__user_followers__,
             "favorites": self.__user_favorites__

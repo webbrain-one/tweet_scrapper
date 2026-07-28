@@ -2,6 +2,7 @@ import logging
 from datetime import datetime
 
 from tweetscrape.tweets_scrape import TweetScrapper
+from tweetscrape.model.user_model import UserInfo
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,22 @@ class TweetScrapperUser(TweetScrapper):
                                                       log_file=None)
             return self.get_user_info()
         return ""
+
+    def get_user_info(self):
+        user_info = UserInfo(
+            user_handle=self.user_info.get('screen_name'),
+            user_name=self.user_info.get('name'),
+            user_bio=self.user_info.get('description'),
+            user_location=self.user_info.get('location'),
+            user_location_id=self.user_info.get('location_id'),
+            user_url=self.user_info.get('url'),
+            user_tweets=self.user_info.get('statuses_count'),
+            user_following=self.user_info.get('followers_count'),
+            user_followers=self.user_info.get('friends_count'),
+            user_favorites=self.user_info.get('favorites_count'),
+            user_profile_image_url=self.user_info.get('profile_image_url_original')
+        )
+        return user_info.get_json()
 
     def get_popup_info(self):
         self.__twitter_profile_popup_params__['_'] = int(datetime.now().timestamp())
